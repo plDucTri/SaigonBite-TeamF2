@@ -212,7 +212,6 @@
 	<data name="Brand" xml:space="preserve"><value>Thương hiệu</value></data>
 	<data name="Brand Name" xml:space="preserve"><value>Tên thương hiệu</value></data>
 	<data name="Brand deactivated." xml:space="preserve"><value>Đã ngừng hoạt động thương hiệu.</value></data>
-	<data name="Brand name" xml:space="preserve"><value>Tên thương hiệu</value></data>
 	<data name="Brand name is required." xml:space="preserve"><value>Vui lòng nhập tên thương hiệu.</value></data>
 	<data name="Brand name must be 100 characters or fewer." xml:space="preserve"><value>Tên thương hiệu tối đa 100 ký tự.</value></data>
 	<data name="Brand not found." xml:space="preserve"><value>Không tìm thấy thương hiệu.</value></data>
@@ -261,7 +260,6 @@
 	<data name="Orders" xml:space="preserve"><value>Đơn</value></data>
 	<data name="Orders Handled" xml:space="preserve"><value>Đơn đã xử lý</value></data>
 	<data name="Orders created" xml:space="preserve"><value>Đơn tạo từ</value></data>
-	<data name="Orders handled" xml:space="preserve"><value>Đơn đã xử lý</value></data>
 	<data name="Orders handled, preparation time and load of each hub." xml:space="preserve"><value>Số đơn đã xử lý, thời gian chuẩn bị và tải của từng bếp.</value></data>
 	<data name="Price (VND)" xml:space="preserve"><value>Giá (VND)</value></data>
 	<data name="Price VND" xml:space="preserve"><value>Giá VND</value></data>
@@ -270,7 +268,6 @@
 	<data name="Price must be greater than 0 VND." xml:space="preserve"><value>Giá phải lớn hơn 0 VND.</value></data>
 	<data name="Price must not be more than 99,999,999 VND." xml:space="preserve"><value>Giá không được vượt quá 99.999.999 VND.</value></data>
 	<data name="Quiet Discounts" xml:space="preserve"><value>Giảm giá Bếp vắng</value></data>
-	<data name="Quiet discounts" xml:space="preserve"><value>Giảm giá Bếp vắng</value></data>
 	<data name="Quiet discounts granted" xml:space="preserve"><value>Giảm giá Bếp vắng đã áp dụng</value></data>
 	<data name="Remove" xml:space="preserve"><value>Gỡ</value></data>
 	<data name="Remove this menu item? It can no longer be ordered, but old orders and reports keep it." xml:space="preserve"><value>Gỡ món này? Món không thể đặt nữa, nhưng đơn cũ và báo cáo vẫn giữ lại.</value></data>
@@ -286,7 +283,6 @@
 	<data name="This brand is already inactive." xml:space="preserve"><value>Thương hiệu này đã ngừng hoạt động.</value></data>
 	<data name="This menu item has already been removed." xml:space="preserve"><value>Món này đã bị gỡ.</value></data>
 	<data name="Unavailable" xml:space="preserve"><value>Hết hàng</value></data>
-	<data name="active" xml:space="preserve"><value>đang hoạt động</value></data>
 	<data name="brands found" xml:space="preserve"><value>thương hiệu</value></data>
 	<data name="items" xml:space="preserve"><value>món</value></data>
 	<data name="menu items found" xml:space="preserve"><value>món ăn</value></data>
@@ -329,7 +325,52 @@
 	<data name="This hub is already inactive." xml:space="preserve"><value>Bếp này đã ngừng hoạt động.</value></data>
 	<data name="This hub still has orders in progress, so it cannot be deactivated." xml:space="preserve"><value>Bếp này vẫn còn đơn đang xử lý nên không thể ngừng hoạt động.</value></data>
 	<data name="Yes" xml:space="preserve"><value>Có</value></data>
-	<data name="capacity" xml:space="preserve"><value>sức chứa</value></data>
 	<data name="load below 30%" xml:space="preserve"><value>tải dưới 30%</value></data>
-	<data name="orders" xml:space="preserve"><value>đơn</value></data>
+	<data name="Vouchers" xml:space="preserve"><value>Mã giảm giá</value></data>
+	<data name="Manage Vouchers" xml:space="preserve"><value>Quản lý mã giảm giá</value></data>
+	<data name="All Vouchers" xml:space="preserve"><value>Tất cả mã giảm giá</value></data>
+	<data name="Search by code and filter by status." xml:space="preserve"><value>Tìm theo mã và lọc theo trạng thái.</value></data>
+	<data name="Voucher code" xml:space="preserve"><value>Mã giảm giá</value></data>
+	<data name="Code" xml:space="preserve"><value>Mã</value></data>
+	<data name="Discount" xml:space="preserve"><value>Giảm giá</value></data>
+	<data name="Minimum subtotal" xml:space="preserve"><value>Giá trị đơn tối thiểu</value></data>
+	<data name="Valid" xml:space="preserve"><value>Hiệu lực</value></data>
+	<data name="Expired" xml:space="preserve"><value>Hết hạn</value></data>
+	<data name="Not started" xml:space="preserve"><value>Chưa bắt đầu</value></data>
+	<data name="up to" xml:space="preserve"><value>tối đa</value></data>
+	<data name="vouchers found" xml:space="preserve"><value>mã giảm giá</value></data>
+	<data name="No vouchers match the search." xml:space="preserve"><value>Không có mã giảm giá phù hợp.</value></data>
+	<data name="Create, edit and deactivate voucher codes." xml:space="preserve"><value>Tạo, sửa và vô hiệu hóa mã giảm giá.</value></data>
+	<data name="Add Voucher" xml:space="preserve"><value>Thêm mã giảm giá</value></data>
+	<data name="New Voucher" xml:space="preserve"><value>Mã giảm giá mới</value></data>
+	<data name="Voucher Code (unique)" xml:space="preserve"><value>Mã giảm giá (duy nhất)</value></data>
+	<data name="Type" xml:space="preserve"><value>Loại</value></data>
+	<data name="Percentage (%)" xml:space="preserve"><value>Phần trăm (%)</value></data>
+	<data name="Fixed amount (VND)" xml:space="preserve"><value>Số tiền cố định (VND)</value></data>
+	<data name="Value (percent, or VND for a fixed amount)" xml:space="preserve"><value>Giá trị (phần trăm, hoặc VND nếu là số tiền cố định)</value></data>
+	<data name="Maximum discount in VND (percentage vouchers only, optional)" xml:space="preserve"><value>Giảm tối đa (VND, chỉ cho mã phần trăm, không bắt buộc)</value></data>
+	<data name="Minimum subtotal in VND (0 for none)" xml:space="preserve"><value>Giá trị đơn tối thiểu (VND, 0 nếu không có)</value></data>
+	<data name="First valid day" xml:space="preserve"><value>Ngày bắt đầu hiệu lực</value></data>
+	<data name="Last valid day" xml:space="preserve"><value>Ngày hết hiệu lực</value></data>
+	<data name="Create Voucher" xml:space="preserve"><value>Tạo mã giảm giá</value></data>
+	<data name="Voucher created." xml:space="preserve"><value>Đã tạo mã giảm giá.</value></data>
+	<data name="Voucher code must have 3 to 30 letters, digits or hyphens." xml:space="preserve"><value>Mã giảm giá gồm 3 đến 30 chữ cái, chữ số hoặc dấu gạch nối.</value></data>
+	<data name="Type must be Percentage or Fixed amount." xml:space="preserve"><value>Loại phải là Phần trăm hoặc Số tiền cố định.</value></data>
+	<data name="Value must be more than 0." xml:space="preserve"><value>Giá trị phải lớn hơn 0.</value></data>
+	<data name="A percentage cannot be more than 100." xml:space="preserve"><value>Phần trăm không được lớn hơn 100.</value></data>
+	<data name="A fixed amount must be a whole number of VND." xml:space="preserve"><value>Số tiền cố định phải là số VND nguyên.</value></data>
+	<data name="Maximum discount must be more than 0, or left empty." xml:space="preserve"><value>Giảm tối đa phải lớn hơn 0, hoặc để trống.</value></data>
+	<data name="Minimum subtotal cannot be negative." xml:space="preserve"><value>Giá trị đơn tối thiểu không được âm.</value></data>
+	<data name="Amounts cannot be more than 1,000,000,000 VND." xml:space="preserve"><value>Số tiền không được vượt quá 1.000.000.000 VND.</value></data>
+	<data name="Enter the first and the last valid day." xml:space="preserve"><value>Hãy nhập ngày bắt đầu và ngày hết hiệu lực.</value></data>
+	<data name="The last valid day must not be before the first valid day." xml:space="preserve"><value>Ngày hết hiệu lực không được trước ngày bắt đầu.</value></data>
+	<data name="A voucher with this code already exists." xml:space="preserve"><value>Đã có mã giảm giá với mã này.</value></data>
+	<data name="Edit Voucher" xml:space="preserve"><value>Sửa mã giảm giá</value></data>
+	<data name="The code cannot be changed after it is created." xml:space="preserve"><value>Không thể đổi mã sau khi đã tạo.</value></data>
+	<data name="Changes apply to new orders only. Orders already placed keep their price." xml:space="preserve"><value>Thay đổi chỉ áp dụng cho đơn mới. Đơn đã đặt giữ nguyên giá.</value></data>
+	<data name="Voucher saved." xml:space="preserve"><value>Đã lưu mã giảm giá.</value></data>
+	<data name="Voucher deactivated." xml:space="preserve"><value>Đã vô hiệu hóa mã giảm giá.</value></data>
+	<data name="Voucher reactivated." xml:space="preserve"><value>Đã kích hoạt lại mã giảm giá.</value></data>
+	<data name="Voucher not found." xml:space="preserve"><value>Không tìm thấy mã giảm giá.</value></data>
+	<data name="Deactivate this voucher? Customers will no longer be able to use it. Orders already placed keep it." xml:space="preserve"><value>Vô hiệu hóa mã giảm giá này? Khách hàng sẽ không dùng được nữa. Đơn đã đặt vẫn giữ mã.</value></data>
 </root>

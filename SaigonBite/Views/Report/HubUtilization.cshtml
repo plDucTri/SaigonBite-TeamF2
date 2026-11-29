@@ -43,7 +43,7 @@
     <div class="row g-3 mb-3 d-none d-md-flex">
         <div class="col-md-4">
             <div class="sb-card sb-stat h-100">
-                <div class="sb-stat-label">@T["Orders handled"]</div>
+                <div class="sb-stat-label">@T["Orders Handled"]</div>
                 <div class="sb-stat-value">@report.TotalOrdersHandled.ToString("N0", CultureInfo.InvariantCulture)</div>
                 <div class="sb-stat-note">@T["Selected date range"]</div>
             </div>
@@ -58,7 +58,7 @@
         <div class="col-md-4">
             <div class="sb-card sb-stat h-100">
                 <div class="sb-stat-label">@T["Hub availability"]</div>
-                <div class="sb-stat-value">@report.ActiveHubCount @T["active"]</div>
+                <div class="sb-stat-value">@report.ActiveHubCount @T["Active"].Value.ToLower()</div>
                 <div class="sb-stat-note">@T["Load reflects Confirmed + Preparing"]</div>
             </div>
         </div>
@@ -110,7 +110,7 @@
                     <div class="row text-center g-2 mb-2">
                         <div class="col-4"><div class="small text-muted">@T["Orders"]</div><div class="fw-bold">@row.OrdersHandled</div></div>
                         <div class="col-4"><div class="small text-muted">@T["Avg prep"]</div><div class="fw-bold">@Minutes(row.AvgPrepMinutes)</div></div>
-                        <div class="col-4"><div class="small text-muted">@T["Quiet discounts"]</div><div class="fw-bold">@row.QuietDiscounts</div></div>
+                        <div class="col-4"><div class="small text-muted">@T["Quiet Discounts"]</div><div class="fw-bold">@row.QuietDiscounts</div></div>
                     </div>
                     <div class="progress" role="progressbar" aria-label="@T["Current Load"]" aria-valuenow="@row.CurrentLoadPct.ToString("0.##", CultureInfo.InvariantCulture)" aria-valuemin="0" aria-valuemax="100">
                         <div class="progress-bar bg-success" style="width: @BarWidth(row.CurrentLoadPct)"></div>
