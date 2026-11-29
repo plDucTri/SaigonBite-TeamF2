@@ -1,0 +1,23 @@
+@model SaigonBite.ViewModels.VoucherFormViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = T["Add Voucher"].Value;
+    ViewData["Active"] = "Vouchers";
+}
+
+<h1 class="h3 mb-3">@T["Add Voucher"]</h1>
+
+<div class="sb-card">
+    <h2 class="h5 mb-3">@T["New Voucher"]</h2>
+
+    <partial name="_ErrorList" />
+
+    <form asp-action="CreateVoucher" method="post" novalidate>
+        <partial name="_VoucherFields" model="Model" />
+
+        <div class="d-flex flex-wrap gap-2">
+            <button type="submit" class="btn btn-sb">@T["Create Voucher"]</button>
+            <a class="btn btn-outline-secondary" asp-action="OpenVoucherList">@T["Cancel"]</a>
+        </div>
+    </form>
+</div>

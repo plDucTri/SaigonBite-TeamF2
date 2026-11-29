@@ -1,0 +1,112 @@
+@using SaigonBite.Helpers
+@using SaigonBite.Services
+@model SaigonBite.ViewModels.VoucherListViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = T["Vouchers"].Value;
+    ViewData["Active"] = "Vouchers";
+    string returnUrl = Context.Request.Path + Context.Request.QueryString; // come back to the same page and filters
+    string DateText(DateOnly date) => date.ToString("dd MMM yyyy", System.Globalization.CultureInfo.InvariantCulture);
+}
+
+<h1 class="h3 mb-3">@T["Manage Vouchers"]</h1>
+
+<partial name="_Notice" />
+
+<div class="sb-card">
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+        <div>
+            <h2 class="h5 mb-1">@T["All Vouchers"]</h2>
+            <p class="text-muted small mb-0">@T["Search by code and filter by status."]</p>
+        </div>
+        <a class="btn btn-sb" asp-action="Create">@T["Add Voucher"]</a>
+    </div>
+
+    @* The filters are a GET form, so the address keeps them. *@
+    <form method="get" asp-action="OpenVoucherList" class="row g-3 align-items-end mb-4">
+        <div class="col-12 col-md-6">
+            <label for="search" class="form-label">@T["Search"]</label>
+            <input id="search" name="search" value="@Model.Search" class="form-control" placeholder="@T["Voucher code"]" />
+        </div>
+        <div class="col-6 col-md-3">
+            <label for="status" class="form-label">@T["Status"]</label>
+            <select id="status" name="status" class="form-select">
+                <option value="">@T["All statuses"]</option>
+                <option value="@AccountStatus.Active" selected="@(Model.Status == AccountStatus.Active)">@T["Active"]</option>
+                <option value="@AccountStatus.Inactive" selected="@(Model.Status == AccountStatus.Inactive)">@T["Inactive"]</option>
+            </select>
+        </div>
+        <div class="col-6 col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-sb flex-fill">@T["Filter"]</button>
+            <a class="btn btn-outline-secondary" asp-action="OpenVoucherList">@T["Clear"]</a>
+        </div>
+    </form>
+
+    @if (Model.Vouchers.Count == 0)
+    {
+        <div class="sb-hint">@T["No vouchers match the search."]</div>
+    }
+    else
+    {
+        <table class="table table-striped sb-table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>@T["Code"]</th>
+                    <th>@T["Discount"]</th>
+                    <th>@T["Minimum subtotal"]</th>
+                    <th>@T["Valid"]</th>
+                    <th>@T["Status"]</th>
+                    <th>@T["Actions"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (VoucherInfo v in Model.Vouchers)
+                {
+                    <tr>
+                        <td data-label="@T["Code"]" class="fw-semibold">@v.Code</td>
+                        <td data-label="@T["Discount"]">
+                            @if (v.Type == VoucherTypes.Percent)
+                            {
+                                <span>@v.Value.Pct()@(v.MaxDiscount.HasValue ? " (" + T["up to"].Value + " " + v.MaxDiscount.Value.Vnd() + ")" : "")</span>
+                            }
+                            else
+                            {
+                                <span>@v.Value.Vnd()</span>
+                            }
+                        </td>
+                        <td data-label="@T["Minimum subtotal"]">@v.MinSubtotal.Vnd()</td>
+                        <td data-label="@T["Valid"]">@DateText(v.ValidFrom) - @DateText(v.ValidTo)</td>
+                        <td data-label="@T["Status"]">
+                            <span class="sb-chip @(v.State == VoucherStates.Active || v.State == VoucherStates.NotStarted ? "" : "sb-chip-off")">@T[v.State]</span>
+                        </td>
+                        <td data-label="@T["Actions"]">
+                            <div class="sb-actions">
+                                <a asp-action="Edit" asp-route-code="@v.Code">@T["Edit"]</a>
+                                @if (v.IsActive)
+                                {
+                                    <form asp-action="DeactivateVoucher" asp-route-code="@v.Code" method="post">
+                                        <input type="hidden" name="returnUrl" value="@returnUrl" />
+                                        <button type="submit" class="sb-link-btn sb-link-danger"
+                                                data-confirm="@T["Deactivate this voucher? Customers will no longer be able to use it. Orders already placed keep it."]"
+                                                onclick="return confirm(this.dataset.confirm)">
+                                            @T["Deactivate"]
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <form asp-action="ReactivateVoucher" asp-route-code="@v.Code" method="post">
+                                        <input type="hidden" name="returnUrl" value="@returnUrl" />
+                                        <button type="submit" class="sb-link-btn">@T["Reactivate"]</button>
+                                    </form>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <p class="small text-muted mt-3 mb-0">@Model.Vouchers.Count @T["vouchers found"]</p>
+    }
+</div>

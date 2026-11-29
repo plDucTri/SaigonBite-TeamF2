@@ -1,0 +1,47 @@
+@using SaigonBite.Helpers
+@using System.Globalization
+@model SaigonBite.ViewModels.VoucherFormViewModel
+
+@* The fields shared by the Add and the Edit page. Amounts are whole numbers (whole VND, whole percent). *@
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <label asp-for="Code" class="form-label">@T["Voucher Code (unique)"]</label>
+        @if (Model.IsEdit)
+        {
+            <input class="form-control" value="@Model.Code" disabled />
+            <div class="form-text">@T["The code cannot be changed after it is created."]</div>
+        }
+        else
+        {
+            <input asp-for="Code" class="form-control text-uppercase" autocomplete="off" maxlength="30" placeholder="V10" />
+        }
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Type" class="form-label">@T["Type"]</label>
+        <select asp-for="Type" class="form-select">
+            <option value="@VoucherTypes.Percent">@T["Percentage (%)"]</option>
+            <option value="@VoucherTypes.Fixed">@T["Fixed amount (VND)"]</option>
+        </select>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Value" class="form-label">@T["Value (percent, or VND for a fixed amount)"]</label>
+        <input asp-for="Value" type="number" min="1" step="1" inputmode="numeric" class="form-control" />
+    </div>
+    <div class="col-md-6">
+        <label asp-for="MaxDiscount" class="form-label">@T["Maximum discount in VND (percentage vouchers only, optional)"]</label>
+        <input asp-for="MaxDiscount" type="number" min="1" step="1" inputmode="numeric" class="form-control" />
+    </div>
+    <div class="col-md-6">
+        <label asp-for="MinSubtotal" class="form-label">@T["Minimum subtotal in VND (0 for none)"]</label>
+        <input asp-for="MinSubtotal" type="number" min="0" step="1" inputmode="numeric" class="form-control" />
+    </div>
+    <div class="col-md-6"></div>
+    <div class="col-6 col-md-3">
+        <label asp-for="ValidFrom" class="form-label">@T["First valid day"]</label>
+        <input asp-for="ValidFrom" type="date" class="form-control" value="@(Model.ValidFrom?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))" />
+    </div>
+    <div class="col-6 col-md-3">
+        <label asp-for="ValidTo" class="form-label">@T["Last valid day"]</label>
+        <input asp-for="ValidTo" type="date" class="form-control" value="@(Model.ValidTo?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))" />
+    </div>
+</div>

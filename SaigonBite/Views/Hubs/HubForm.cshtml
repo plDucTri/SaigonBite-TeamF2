@@ -81,7 +81,7 @@
             {
                 <div class="col-12">
                     <div class="sb-hint">
-                        @T["Current Load"]: @(Model.Confirmed + Model.Preparing) @T["orders"] / @Model.KitchenCapacity @T["capacity"] = @Pct(Model.LoadPct)
+                        @T["Current Load"]: @(Model.Confirmed + Model.Preparing) @T["Orders"].Value.ToLower() / @Model.KitchenCapacity @T["Capacity"].Value.ToLower() = @Pct(Model.LoadPct)
                         <br />
                         @T["Quiet Discount Eligible"]: @(Model.QuietDiscountEligible ? T["Yes"] : T["No"])
                         <span class="text-muted">(@T["load below 30%"])</span>
