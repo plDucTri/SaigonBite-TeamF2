@@ -145,8 +145,8 @@
   <data name="Confirmed" xml:space="preserve">
     <value>Đã xác nhận</value>
   </data>
-  <data name="Confirmed and Preparing orders count toward the hub load (BR8)." xml:space="preserve">
-    <value>Đơn Đã xác nhận và Đang chuẩn bị được tính vào tải của bếp (BR8).</value>
+  <data name="Confirmed and Preparing orders count toward the hub load." xml:space="preserve">
+    <value>Đơn Đã xác nhận và Đang chuẩn bị được tính vào tải của bếp.</value>
   </data>
   <data name="Continue to Checkout" xml:space="preserve">
     <value>Tiếp tục thanh toán</value>
@@ -484,8 +484,8 @@
   <data name="Quiet Kitchen eligible." xml:space="preserve">
     <value>Đủ điều kiện giảm giá Bếp vắng.</value>
   </data>
-  <data name="Quiet Kitchen, 10% off food (BR7)" xml:space="preserve">
-    <value>Bếp vắng, giảm 10% tiền món (BR7)</value>
+  <data name="Quiet Kitchen, 10% off food" xml:space="preserve">
+    <value>Bếp vắng, giảm 10% tiền món</value>
   </data>
   <data name="Quiet Kitchen: 10% off the subtotal" xml:space="preserve">
     <value>Bếp vắng: giảm 10% tiền món</value>
@@ -664,6 +664,6 @@
   <data name="waived (S 300,000+)" xml:space="preserve">
     <value>miễn (S từ 300,000)</value>
   </data>
-  <data name="{0} is at {1} load and is not accepting new orders (BR8)." xml:space="preserve">
-    <value>{0} đang ở mức tải {1} và không nhận đơn mới (BR8).</value>
+  <data name="{0} is at {1} load and is not accepting new orders." xml:space="preserve">
+    <value>{0} đang ở mức tải {1} và không nhận đơn mới.</value>
   </data>

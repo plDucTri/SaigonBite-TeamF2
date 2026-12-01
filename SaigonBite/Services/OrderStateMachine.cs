@@ -29,10 +29,10 @@ public static class OrderStateMachine
     {
         var pair = Rules.Where(r => r.From == from && r.To == to).ToList();
         if (pair.Count == 0)
-            return new TransitionCheck(false, $"BR15: an order cannot go from {from} to {to}.");
+            return new TransitionCheck(false, $"An order cannot go from {from} to {to}.");
 
         if (!pair.Any(r => r.Roles.Contains(actorRole)))
-            return new TransitionCheck(false, $"BR15: a {actorRole} user may not change an order from {from} to {to}.");
+            return new TransitionCheck(false, $"A {actorRole} user may not change an order from {from} to {to}.");
 
         return new TransitionCheck(true, null);
     }

@@ -15,7 +15,7 @@
     <div class="col-4"><div class="card card-body"><div class="text-muted small">@T["Confirmed"]</div><div class="fs-3 fw-bold">@Model.Count(o => o.Status == OrderStatus.Confirmed)</div></div></div>
     <div class="col-4"><div class="card card-body"><div class="text-muted small">@T["Preparing"]</div><div class="fs-3 fw-bold">@Model.Count(o => o.Status == OrderStatus.Preparing)</div></div></div>
 </div>
-<p class="text-muted small">@T["Confirmed and Preparing orders count toward the hub load (BR8)."]</p>
+<p class="text-muted small">@T["Confirmed and Preparing orders count toward the hub load."]</p>
 
 <div class="table-responsive">
     <table class="table align-middle">

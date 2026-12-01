@@ -50,6 +50,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     });
 builder.Services.AddScoped<IReportService, ReportService>();
 builder.Services.AddMenuModule();   // UC3 Manage Menu & Brands, Hub Utilization R2: validator, repositories, service
+builder.Services.AddVoucherModule();   // Admin Vouchers page: validator and service (the repository comes from AddOrderModule)
 
 var app = builder.Build();
 

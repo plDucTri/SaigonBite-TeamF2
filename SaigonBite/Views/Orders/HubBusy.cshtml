@@ -10,7 +10,7 @@
 <div class="card card-body">
     <h5>@T["Choose Another Hub"]</h5>
     <span class="badge bg-danger align-self-start mb-2">@T["Order Not Created"]</span>
-    <p class="fs-5 text-danger fw-bold">@T["{0} is at {1} load and is not accepting new orders (BR8).", Model.HubName, Model.HubLoadPct.Pct()]</p>
+    <p class="fs-5 text-danger fw-bold">@T["{0} is at {1} load and is not accepting new orders.", Model.HubName, Model.HubLoadPct.Pct()]</p>
     <p class="text-muted">@T["Your cart is kept. Pick another hub below to continue; the order you are placing is not counted in the load."]</p>
     <div class="table-responsive">
         <table class="table align-middle">
@@ -21,7 +21,7 @@
                 <tr>
                     <td>@h.Name</td>
                     <td>@h.LoadPct.Pct()</td>
-                    <td>@(h.IsQuiet ? T["Quiet Kitchen, 10% off food (BR7)"].Value : (h.IsBusy ? T["Busy"].Value : "-"))</td>
+                    <td>@(h.IsQuiet ? T["Quiet Kitchen, 10% off food"].Value : (h.IsBusy ? T["Busy"].Value : "-"))</td>
                     <td>
                         @if (!h.IsBusy)
                         {
