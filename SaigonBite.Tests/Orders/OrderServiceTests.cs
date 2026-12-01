@@ -678,7 +678,7 @@ public class OrderServiceTests
         var result = await env.Service.ChangeStatusAsync(id, env.ShipperId, OrderStatus.Delivered);
 
         Assert.False(result.Success);
-        Assert.Contains(result.Errors, e => e.StartsWith("BR14"));
+        Assert.Contains(result.Errors, e => e.StartsWith("Confirm the cash was collected"));
         Assert.Equal(OrderStatus.OutForDelivery, env.Get(id).Status);
     }
 
