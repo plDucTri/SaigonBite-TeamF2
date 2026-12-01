@@ -48,7 +48,7 @@ public class OrderStateMachineTests
     {
         var check = OrderStateMachine.Check(from, to, role);
         Assert.False(check.Allowed);
-        Assert.StartsWith("BR15", check.Error);
+        Assert.False(string.IsNullOrWhiteSpace(check.Error));   // a plain message, no rule code
     }
 
     [Fact]

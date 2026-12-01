@@ -11,11 +11,11 @@
     <span class="badge bg-danger align-self-start mb-2">@T["Order Not Created"]</span>
     <div class="table-responsive">
         <table class="table">
-            <thead><tr><th>@T["Rule"]</th><th>@T["What is wrong"]</th><th>@T["What to do"]</th></tr></thead>
+            <thead><tr><th>@T["What is wrong"]</th><th>@T["What to do"]</th></tr></thead>
             <tbody>
             @foreach (var v in Model.Violations)
             {
-                <tr><td class="fw-semibold">@v.Rule</td><td>@v.Message</td><td>@v.Fix</td></tr>
+                <tr><td>@v.Message</td><td>@v.Fix</td></tr>
             }
             </tbody>
         </table>

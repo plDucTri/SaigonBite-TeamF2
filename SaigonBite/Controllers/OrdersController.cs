@@ -312,7 +312,7 @@ public class OrdersController : Controller
                 .ToList();
 
             if (errors.Count == 0)
-                vm.Errors = eval.Violations.Select(v => v.Rule + ": " + v.Message).ToList();
+                vm.Errors = eval.Violations.Select(v => v.Message).ToList();
         }
         else
         {

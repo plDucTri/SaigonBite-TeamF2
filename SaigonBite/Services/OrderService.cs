@@ -261,7 +261,7 @@ public class OrderService : IOrderService
                 p.Warnings.Add($"Voucher {codes[0]} does not exist.");
         }
         foreach (var extra in codes.Skip(1))
-            p.Warnings.Add($"Only one voucher can be used per order (BR9): {extra} was not applied.");
+            p.Warnings.Add($"Only one voucher can be used per order : {extra} was not applied.");
 
         return p;
     }
@@ -410,30 +410,30 @@ public class OrderService : IOrderService
         reason = string.IsNullOrWhiteSpace(reason) ? null : reason.Trim();
 
         if ((actor.Role == Roles.Local || actor.Role == Roles.Tourist) && order.CustomerId != actor.UserId)
-            return OperationResult.Fail("BR15: this is not your order.");
+            return OperationResult.Fail("This is not your order.");
 
         if (actor.Role == Roles.Kitchen && actor.HubId != order.HubId)
-            return OperationResult.Fail("BR15: kitchen staff can only handle orders of their own hub.");
+            return OperationResult.Fail("Kitchen staff can only handle orders of their own hub.");
 
         if (order.Status == OrderStatus.Placed && toStatus == OrderStatus.Cancelled &&
             actor.Role == Roles.Kitchen && reason == null)
-            return OperationResult.Fail("BR16: kitchen staff must give a reason when rejecting an order.");
+            return OperationResult.Fail("Kitchen staff must give a reason when rejecting an order.");
 
         if (order.Status == OrderStatus.Ready && toStatus == OrderStatus.OutForDelivery)
         {
             if (order.ShipperId == null)
-                return OperationResult.Fail("BR15: a shipper must be assigned before the order goes out for delivery.");
+                return OperationResult.Fail("A shipper must be assigned before the order goes out for delivery.");
             if (order.ShipperId != actor.UserId)
-                return OperationResult.Fail("BR15: this order is assigned to another shipper.");
+                return OperationResult.Fail("This order is assigned to another shipper.");
         }
 
         if (order.Status == OrderStatus.OutForDelivery && order.ShipperId != actor.UserId)
-            return OperationResult.Fail("BR15: only the assigned shipper can finish this delivery.");
+            return OperationResult.Fail("Only the assigned shipper can finish this delivery.");
 
         if (toStatus == OrderStatus.Delivered &&
             order.Payment != null && order.Payment.Method == "COD" &&
             order.Payment.Status != PaymentStatus.CashCollected)
-            return OperationResult.Fail("BR14: confirm the cash was collected before marking a COD order Delivered.");
+            return OperationResult.Fail("Confirm the cash was collected before marking a COD order Delivered.");
 
         // 3. Apply: status, history row with time and actor (NFR5), refund (BR16, A-02)
         string from = order.Status;
@@ -465,9 +465,9 @@ public class OrderService : IOrderService
         var order = await _orders.GetWithDetailsAsync(orderId);
         if (order == null) return OperationResult.Fail("Order not found.");
         if (order.Status != OrderStatus.Ready)
-            return OperationResult.Fail($"BR15: only a Ready order can be accepted (this order is {order.Status}).");
+            return OperationResult.Fail($"Only a Ready order can be accepted (this order is {order.Status}).");
         if (order.ShipperId != null && order.ShipperId != shipperId)
-            return OperationResult.Fail("BR15: another shipper already accepted this order.");
+            return OperationResult.Fail("Another shipper already accepted this order.");
 
         order.ShipperId = shipperId;
         await _orders.SaveAsync();
@@ -484,11 +484,11 @@ public class OrderService : IOrderService
         var order = await _orders.GetWithDetailsAsync(orderId);
         if (order == null) return OperationResult.Fail("Order not found.");
         if (order.Status != OrderStatus.OutForDelivery || order.ShipperId != shipperId)
-            return OperationResult.Fail("BR14: cash can be confirmed only by the assigned shipper while the order is Out for Delivery.");
+            return OperationResult.Fail("Cash can be confirmed only by the assigned shipper while the order is Out for Delivery.");
         if (order.Payment == null || order.Payment.Method != "COD")
-            return OperationResult.Fail("BR14: this order was not paid by Cash on Delivery.");
+            return OperationResult.Fail("This order was not paid by Cash on Delivery.");
         if (order.Payment.Status == PaymentStatus.CashCollected)
-            return OperationResult.Fail("BR14: the cash was already confirmed.");
+            return OperationResult.Fail("The cash was already confirmed.");
 
         order.Payment.Status = PaymentStatus.CashCollected;
         await _orders.SaveAsync();
