@@ -2,9 +2,10 @@
 ASP.NET Core MVC (Tier 2), Database First, SQL Server, Bootstrap.
 
 ## How to run
-1. In SSMS run the scripts in the Database folder in this order: `01_schema_accounts.sql`, `02_schema_orders.sql`, `03_seed_hubs_vouchers.sql`, `04_alter_status_history_reason.sql`, `05_seed_demo_menu.sql`.
-2. Open `SaigonBite/SaigonBite.slnx` in Visual Studio and press F5.
-3. The demo accounts below are created automatically when the app starts. Run script 03 first, so the kitchen accounts get their hubs.
+1. In SSMS, run the scripts in the Database folder in this order: `01_schema_accounts.sql`, `02_schema_orders.sql`, `03_seed_hubs_vouchers.sql`, `04_alter_status_history_reason.sql`, `05_seed_demo_menu.sql`.
+2. Open `SaigonBite/appsettings.json` and check the connection string. If your SQL Server instance is not `localhost`, replace `Server=localhost` with the server name used in SSMS.
+3. Open `SaigonBite/SaigonBite.slnx` in Visual Studio and press F5.
+4. The demo accounts below are created automatically when the app starts. Run script 03 before starting the application, so the kitchen accounts get their hubs.
 
 ## Tests
 Test > Run All Tests (project SaigonBite.Tests).
@@ -27,9 +28,9 @@ Sign in at `/Account/Login`. Letter case does not matter for the identifier.
 
 
 ## Demo vouchers
-| Code    | Type    | Value            | Valid               | Notes                     |
-|---------|---------|------------------|---------------------|---------------------------|
-| `V10`   | Percent | 10% (cap 30,000) | 20/11 to 30/11/2026 | Minimum subtotal 100,000  |
-| `FIX50` | Fixed   | 50,000           | 20/11 to 31/12/2026 | No minimum                |
-| `OLD10` | Percent | 10% (cap 30,000) | January 2026        | Expired, for testing      |
-| `OFF10` | Percent | 10% (cap 30,000) | 20/11 to 31/12/2026 | Switched off, for testing |
+| Code    | Type    | Value            | Valid               | Notes                              |
+|---------|---------|------------------|---------------------|------------------------------------|
+| `V10`   | Percent | 10% (cap 30,000) | 20/11 to 30/11/2026 | Expired; Minimum subtotal 100,000  |
+| `FIX50` | Fixed   | 50,000           | 20/11 to 31/12/2026 | No minimum                         |
+| `OLD10` | Percent | 10% (cap 30,000) | January 2026        | Expired, for testing               |
+| `OFF10` | Percent | 10% (cap 30,000) | 20/11 to 31/12/2026 | Deactivated, for testing           |
